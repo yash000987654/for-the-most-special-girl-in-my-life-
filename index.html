@@ -1,0 +1,74 @@
+<script>
+  // Function to generate a random heart animation
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+    document.getElementById('hearts').appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  // Create hearts every 1 second
+  setInterval(createHeart, 1000);
+
+  // 🎯 FIXED: Set Tanvi's actual birthday date (example: 18 October 2025 at midnight)
+  const birthdayDate = new Date("2025-10-18T00:00:00");
+
+  function updateCountdown() {
+    const now = new Date();
+    const timeDiff = birthdayDate - now;
+
+    if (timeDiff <= 0) {
+      document.getElementById('countdown').innerHTML = '<span class="text-4xl text-green-600">Happy Birthday, Tanvi! 🎉</span>';
+      document.getElementById('wishMessage').textContent = "HAPPY BIRTHDAY, TANVI! 🎂 May this day be filled with love, laughter, and unforgettable memories! You are my everything! 💖";
+      return;
+    }
+
+    const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+    const countdownParts = document.querySelectorAll('#countdown .countdown-number');
+    countdownParts[0].textContent = String(days).padStart(2, '0');
+    countdownParts[1].textContent = String(hours).padStart(2, '0');
+    countdownParts[2].textContent = String(minutes).padStart(2, '0');
+    countdownParts[3].textContent = String(seconds).padStart(2, '0');
+
+    // Dynamic wish messages based on days left
+    let wishMessage = '';
+    if (days > 30) {
+      wishMessage = "Happy early birthday, Tanvi! Each day is a step closer to making unforgettable memories. I love you endlessly! 😍";
+    } else if (days > 15) {
+      wishMessage = "Tanvi, my sweetheart, the countdown is on! Thinking of all the ways I'll make your birthday special. Can't wait! 💕";
+    } else if (days > 0) {
+      wishMessage = "Almost there, Tanvi! Preparing epic surprises. Your smile lights up my world! 🥳 Love you more each day!";
+    } else {
+      wishMessage = "HAPPY BIRTHDAY, TANVI! 🎉🎂 You've made my year amazing! Forever yours! ❤️";
+    }
+
+    document.getElementById('wishMessage').textContent = wishMessage;
+  }
+
+  // Update countdown every second
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Celebrate button interaction
+  document.getElementById('celebrateBtn').addEventListener('click', function() {
+    for (let i = 0; i < 20; i++) {
+      setTimeout(createHeart, i * 200);
+    }
+    alert('🎊 Confetti time! Happy early birthday, Tanvi! I love you! 🎊');
+  });
+
+  // Smooth fade in effect on page load
+  setTimeout(() => {
+    document.querySelectorAll('.fade-in').forEach(el => {
+      el.style.opacity = '1';
+    });
+  }, 500);
+</script>
